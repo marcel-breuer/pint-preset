@@ -1,6 +1,7 @@
 name: Tag On Main Merge
 
 on:
+    workflow_dispatch:
     push:
         branches:
             - main
@@ -10,7 +11,7 @@ permissions:
 
 jobs:
     tag:
-        if: github.actor != 'github-actions[bot]'
+        if: github.event_name == 'workflow_dispatch' || github.actor != 'github-actions[bot]'
         runs-on: ubuntu-latest
 
         steps:
