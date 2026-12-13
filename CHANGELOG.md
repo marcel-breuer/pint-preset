@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),  
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.10] - 2026-12-13
+
+### Changed
+
+- Merge pull request #21 from marcel-breuer/dependabot/all_dependencies-e3f1565db9
+- chore(deps): bump the all-dependencies group with 2 updates
+- Merge pull request #20 from marcel-breuer/changelog/v1.4.9
+- docs(changelog): update for v1.4.9 [skip ci]
+
 ## [1.4.9] - 2026-12-12
 
 ### Changed
