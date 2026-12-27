@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),  
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.12] - 2026-12-27
+
+### Changed
+
+- ci: start Dependabot auto-merge on pull_request (#25)
+- Merge pull request #24 from marcel-breuer/changelog/v1.4.11
+- docs(changelog): update for v1.4.11 [skip ci]
+
 ## [1.4.11] - 2026-12-13
 
 ### Changed
