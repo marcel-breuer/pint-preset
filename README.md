@@ -1,51 +1,56 @@
-# Pint Preset for Laravel Projects
+# Pint Preset
 
-A reusable, opinionated formatting preset for [Laravel Pint](https://laravel.com/docs/12.x/pint), Laravel’s official PHP code style fixer.
+[![Packagist Version](https://img.shields.io/packagist/v/marcel-breuer/pint-preset)](https://packagist.org/packages/marcel-breuer/pint-preset)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-This package provides a consistent style guide for Laravel and PHP projects, enabling uniform code standards across multiple repositories.
+A shared [Laravel Pint](https://laravel.com/docs/pint) configuration for PHP and Laravel projects. Install it once per project and keep the formatting rules in one place instead of copying `pint.json` around.
 
-## Features
-
-- Consistent and opinionated code style
-- Blade template formatting
-- Easy integration into any Laravel or PHP project
-- Centralized maintenance of formatting rules
-- Suitable for teams and individual developers
-
-## Installation
-
-Install the package via Composer:
-
-```bash
-composer require marcel-breuer/pint-preset --dev
-```
-
-## Usage
-
-To use this preset, point your project's `pint.json` to the configuration file in this package.
-
-### Example `pint.json`:
-
-```json
-{
-  "config": "./vendor/marcel-breuer/pint-preset/pint.json"
-}
-```
-
-Then run Pint:
-
-```bash
-composer pint
-```
-
-This allows your project to consume a centrally maintained Pint rule set.
+The preset extends Pint's `laravel` preset. Among other rules, it adds `declare(strict_types=1)`, imports global classes, functions and constants, enforces strict comparisons, orders class members, and formats Blade templates. See [`src/pint.json`](src/pint.json) for the complete list.
 
 ## Requirements
 
-- PHP 8.1 or higher
-- Laravel Pint 1.30 or higher
-- Node.js with `prettier`, `prettier-plugin-blade`, and `prettier-plugin-tailwindcss` in consuming projects
+- PHP 8.3 or newer (required by current Pint releases)
+- Laravel Pint 1.30 or newer (installed with this package)
+- Node.js with npm, for Blade formatting
+
+## Installation
+
+```bash
+composer require --dev marcel-breuer/pint-preset
+npm install --save-dev prettier prettier-plugin-blade prettier-plugin-tailwindcss
+```
+
+Pint stops with an error if the three Prettier packages are missing, because the preset enables the `Pint/laravel_blade` rule.
+
+## Usage
+
+Create a `pint.json` in your project root that extends the preset:
+
+```json
+{
+  "extend": "./vendor/marcel-breuer/pint-preset/src/pint.json"
+}
+```
+
+Format the project, or only check it in CI:
+
+```bash
+./vendor/bin/pint
+./vendor/bin/pint --test
+```
+
+> [!WARNING]
+> `declare_strict_types` and `strict_comparison` can change how existing code behaves. Review the diff and run your tests after the first run.
+
+## Development
+
+```bash
+composer install
+composer test
+```
+
+Changes are listed in the [changelog](CHANGELOG.md).
 
 ## License
 
-This package is open-sourced software licensed under the [MIT license](LICENSE).
+[MIT](LICENSE)
