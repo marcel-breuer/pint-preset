@@ -33,7 +33,7 @@ Agents MUST NOT invent business requirements.
 - Development test dependency: `phpunit/phpunit`.
 - Source artifact: `src/pint.json`.
 - Tests: `tests/PintPresetConfigTest.php` with PHPUnit configuration in `phpunit.xml`.
-- CI/CD: GitHub Actions workflows create semantic version tags on `main` and update `CHANGELOG.md` on version tags.
+- CI/CD: GitHub Actions tests every pull request and supports manual CI runs; release workflows create semantic version tags on `main` and update `CHANGELOG.md` on version tags.
 - There is no Docker, database, API server, frontend application, infrastructure-as-code, or monorepo configuration in this repository.
 
 ## Source of Truth
@@ -80,7 +80,7 @@ Final output should normally contain only what changed, which files changed, val
 ## Architecture Rules
 
 - `src/pint.json` is the distributable preset and should remain focused on Pint and PHP-CS-Fixer rule configuration.
-- Tests should validate observable behavior of the preset file: file presence, valid JSON, expected preset, and meaningful rule expectations.
+- Tests validate observable behavior of the preset file: file presence, valid JSON, expected preset, meaningful rule expectations, and formatting produced by installed Laravel Pint.
 - Do not add runtime PHP source, service layers, framework bootstrapping, database code, API code, frontend code, or containers unless explicitly required.
 - New abstractions require a concrete benefit for this package.
 
@@ -119,7 +119,7 @@ Docker is preferred when a repository provides Docker configuration. This reposi
 | Preset JSON | `composer test` after dependencies are installed |
 | PHP tests | `composer test` |
 | Composer metadata | `composer validate` and `composer test` when dependencies are available |
-| GitHub Actions | YAML review plus task-relevant workflow syntax checks if available |
+| GitHub Actions | YAML review, workflow syntax validation when available, and `composer test` for CI changes |
 | Documentation or governance only | Review rendered Markdown structure and `git diff --check` |
 | Dependencies | `composer validate`, clean dependency install or update review, and `composer test` |
 
